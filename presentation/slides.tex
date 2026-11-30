@@ -28,18 +28,36 @@
 \end{frame}
 
 \begin{frame}{The Prior-Fitted Network paradigm}
+  Amortize Bayesian inference via in-context learning
+  (M\"uller et~al., 2022): pretrain offline on synthetic datasets,
+  then emit the posterior predictive in one forward pass---no weight updates.
   \[
     p(y \mid x, D)
     \;=\;
-    \int p(y \mid x, \rho)\, p(\rho \mid D)\, d\rho
+    \int p(y \mid x, \phi)\, p(\phi \mid D)\, d\phi
+    \;\approx\;
+    q_\theta(y \mid x, D)
   \]
-  \begin{itemize}
-    \item \textbf{In context:} pretrain on a prior; at test time the dataset is the context and prediction is one forward pass.
-    \item \textbf{Synthetic prior:} datasets \(\mathcal{D} \sim p(\mathcal{D})\). Minimizing NLL approximates the Bayesian predictive.
-    \item \textbf{Bar distribution:} density over \(B\) buckets with fixed borders (here \(B=100\)).
-  \end{itemize}
-  \vspace{0.6em}
-  \footnotesize TabPFN is the tabular instance of this paradigm. It inherits the same ceiling: the window seen in training.
+  \vspace{0.4em}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{@{}p{0.22\textwidth}p{0.35\textwidth}p{0.35\textwidth}@{}}
+    \hline
+    & \textbf{Classical supervised ML} & \textbf{PFN} \\
+    \hline
+    Training data &
+      the real dataset \(D_{\mathrm{train}}\) &
+      millions of synthetic \(D \sim p(\mathcal{D})\) \\
+    Inductive bias &
+      architecture, loss, tuning &
+      the synthetic prior \(p(\mathcal{D})\) \\
+    Test time &
+      fixed weights on \(x\) &
+      feed \((D_{\mathrm{train}}, x)\); adapt in-context \\
+    Output &
+      point estimate (or heuristic UQ) &
+      full posterior predictive \\
+    \hline
+  \end{tabular}
 \end{frame}
 
 \begin{frame}{The window is both memory and ceiling}
