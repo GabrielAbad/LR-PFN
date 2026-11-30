@@ -227,7 +227,7 @@
           Each \(\rep_\phi\) loses a little.
           Next: train with larger \(T\), or regularize associativity.
         \item \textbf{Proof of concept.}
-          1D GP, small teacher. Next: intractable prior and a TabPFN-scale teacher.
+          1D GP, small teacher. Next: intractable prior.
         \item \textbf{Bottleneck and shift.}
           \(k=16\) is finite; under \(\tau=1\) the summary loses to local retrieval.
           Next: query-aware summary \(z(x)\).
@@ -238,16 +238,7 @@
 
 \begin{frame}
   \begin{center}
-    {\Large\bfseries Bayesian evidence beyond the window,\\[0.25em] at constant state}
-    \vspace{1.2em}
-
-    Information from \(\Dfar\) reaches the predictor through \(z\):
-    NLL crosses the Proposition~1 bound.\\[0.5em]
-    The same state goes past a window of 80 and beats recency out to 320
-    when the test region matches the pool.
-
-    \vspace{1.8em}
-    {\large Thank you. Questions.}
+    {\Large Thank you. Questions.}
   \end{center}
 \end{frame}
 
